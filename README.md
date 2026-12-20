@@ -1,6 +1,6 @@
 # Orbit Launcher — лендинг
 
-Статическая посадочная страница Orbit Launcher 0.9.2 для Windows. Тёмная зимняя
+Статическая посадочная страница Orbit Launcher 0.10.0 для Windows. Тёмная зимняя
 графика, тёплый orbit-акцент, локальные шрифты и изображения, без сборки и внешних
 запросов.
 
@@ -26,7 +26,8 @@ website/
 │  ├─ Ember Launcher Setup 0.8.2.exe
 │  ├─ Ember Launcher Setup 0.9.0.exe
 │  ├─ Ember Launcher Setup 0.9.1.exe
-│  └─ Orbit Launcher Setup 0.9.2.exe
+│  ├─ Orbit Launcher Setup 0.9.2.exe
+│  └─ Orbit Launcher Setup 0.10.0.exe
 └─ assets/
    ├─ winter.jpg       герой, 1920×1280
    ├─ screens/         home, versions, mods, skins, friends, settings (1120×720)
@@ -49,8 +50,8 @@ node website/server.mjs
 
 Сервер отдаёт `website/` как корень сайта. Установщик берётся из
 `website/release/` (если копии нет — из корневого `release/`). Ссылка
-`release/Orbit%20Launcher%20Setup%200.9.2.exe` с главной страницы разрешается в
-`http://127.0.0.1:4180/release/Orbit%20Launcher%20Setup%200.9.2.exe`.
+`release/Orbit%20Launcher%20Setup%200.10.0.exe` с главной страницы разрешается в
+`http://127.0.0.1:4180/release/Orbit%20Launcher%20Setup%200.10.0.exe`.
 
 ## GitHub Pages
 
@@ -62,15 +63,15 @@ node website/server.mjs
   содержит только файлы сайта и установщик в **GitHub Releases**;
 - GitHub Pages отдаёт ветку `main` из корня, статическая сборка не нужна;
 - в опубликованной копии шесть ссылок «Скачать» заменены на
-  `releases/download/v0.9.2/Orbit-Launcher-Setup-0.9.2.exe`;
+  `releases/download/v0.10.0/Orbit-Launcher-Setup-0.10.0.exe`;
 - добавлен пустой `.nojekyll`, чтобы GitHub не обрабатывал файлы через Jekyll;
 - исходники лаунчера, `rust/`, `planets/` и корневой `release/` в публичный
   репозиторий не попадают.
 
-Установщик 0.9.2 (Tauri 2) весит **6 783 850 байт** (**6,5 МБ**) и лежит
+Установщик 0.10.0 (Tauri 2) весит **6 844 248 байт** (**6,5 МБ**) и лежит
 в GitHub Releases вместе с прежними сборками; поэтому ссылки на скачивание ведут
-на `releases/download/v0.9.2/...`, а не на файл внутри ветки сайта.
-SHA-256: `9750207A1D51BD821B599CE9D85A60B886DC1A400A77DF2DA73E8F2DBD94B8E0`.
+на `releases/download/v0.10.0/...`, а не на файл внутри ветки сайта.
+SHA-256: `C03F3B359180D930D7A60E53ED107EB0370DCBC34085372BC739EB73E085E349`.
 
 Порт и интерфейс можно переопределить:
 
@@ -122,6 +123,12 @@ set PORT=4181 && node website/server.mjs
   появляются по мере выхода; 26.3 не заявлена как гарантированная.
 - На скриншотах могут быть более новые версии (например, 26.4.1 на главном экране
   и 26.4 в каталоге), но текст и FAQ явно фиксируют обещанный диапазон.
+- В 0.10.0 появились именованные сборки: у каждой собственные папки `mods`,
+  `resourcepacks`, `shaderpacks`, `datapacks`, `config` и `saves`, а версии, библиотеки и
+  ресурсы Minecraft общие. «Основная сборка» сохраняет исходную папку игры, поэтому старые
+  миры, моды и настройки остаются на месте. Список сборок — `builds.json` в данных
+  пользователя, папки новых сборок — `<gameRoot>\builds\<id>`; переключатель активной
+  сборки есть на главной, во вкладке «Моды» и в разделе «Сборки».
 - В 0.9.2 лаунчер переименован в **Orbit Launcher** (Ember Launcher → Orbit Launcher):
   сменились название, установщик, пути `%APPDATA%\orbit-launcher` / `%LOCALAPPDATA%\Orbit Launcher`,
   идентификатор `com.orbit.launcher`, крейты `orbit-core`, переменные и ключи оформления.
@@ -145,8 +152,10 @@ set PORT=4181 && node website/server.mjs
   затемнение), а основные кнопки окрашивались под время года: зима — голубая, весна —
   розовая, лето — золотая, осень — оранжевая. В настройках есть тумблер «Цвет по сезону»;
   кастомные градиенты и пресеты сохранены, старый нетронутый янтарь мигрирует автоматически.
-- Установщик 0.9.2: NSIS (Tauri 2 + WebView2 bootstrapper), Windows 10/11 x64,
-  копия лежит в `website/release/`. Прежние установщики Ember Launcher 0.9.1
+- Установщик 0.10.0: NSIS (Tauri 2 + WebView2 bootstrapper), Windows 10/11 x64,
+  копия лежит в `website/release/`. Прежние установщики Orbit Launcher 0.9.2
+  (6 783 850 байт, SHA-256 `9750207A1D51BD821B599CE9D85A60B886DC1A400A77DF2DA73E8F2DBD94B8E0`)
+  и Ember Launcher 0.9.1
   (6 775 520 байт, SHA-256 `E8EAA0183A6E6FF3067E70AA9CC953C42C11F3264DFD67700284244A9BC47201`),
   0.9.0, 0.8.2, 0.8.1, 0.8.0 и 0.7.0 сохранены рядом под прежними именами.
 - В 0.1.1 появился встроенный апдейтер: лаунчер проверяет GitHub Releases, скачивает
@@ -218,18 +227,18 @@ CDN, аналитики и сетевых запросов нет. Шрифты 
 ## Проверка
 
 Окружение: Windows, Node.js 22.23.5, Rust 1.100.1, Tauri CLI 2.13.1; установщик
-0.9.2 собран локально (Windows x64, NSIS) и опубликован в GitHub Releases. Локальный
+0.10.0 собран локально (Windows x64, NSIS) и опубликован в GitHub Releases. Локальный
 сервер запускался командой `node website/server.mjs`.
 
 | Проверка | Результат |
 | --- | --- |
 | `npm run verify:website` | 16 локальных ссылок, 0 ошибок |
-| `npm run build:website` | 0.9.2; 6 ссылок на установщик заменены на GitHub Releases |
-| Страница и ассеты | локальный сервер: `/`, CSS, JS, шрифты, экраны, сезонные фоны и hero — 200; в собранном `index.html` нет вхождений 0.8.2 |
-| Установщик 0.9.2 | локальный сервер: `HEAD` 200, `application/x-msdownload`, 6 783 850 байт; range — 206, `bytes 0-1023/6783850`, начало `MZ`; `ProductName` — Orbit Launcher, `ProductVersion` — 0.9.2 |
+| `npm run build:website` | 0.10.0; 6 ссылок на установщик заменены на GitHub Releases |
+| Страница и ассеты | локальный сервер: `/`, CSS, JS, шрифты, экраны, сезонные фоны и hero — 200; в собранном `index.html` нет вхождений 0.9.2 |
+| Установщик 0.10.0 | локальный сервер: `HEAD` 200, `application/x-msdownload`, 6 844 248 байт; range — 206, `bytes 0-1023/6844248`, начало `MZ`; `ProductName` — Orbit Launcher, `ProductVersion` — 0.10.0 |
 | Установщик 0.2.1 | `HEAD` 200, `application/x-msdownload`, 117 205 025 байт; файл не изменён |
-| Live-сайт 0.9.2 | HTML совпадает с `dist/website/index.html`; 6 ссылок на релиз v0.9.2; CSS, JS, hero, home/versions/settings/account и осень — 200 |
-| GitHub Release v0.9.2 | latest; asset `Orbit-Launcher-Setup-0.9.2.exe`, GET 200, SHA-256 в описании совпадает с загруженным файлом |
+| Live-сайт 0.10.0 | HTML совпадает с `dist/website/index.html`; 6 ссылок на релиз v0.10.0; CSS, JS, hero, home/versions/settings/account и осень — 200 |
+| GitHub Release v0.10.0 | latest; asset `Orbit-Launcher-Setup-0.10.0.exe`, GET 200, SHA-256 в описании совпадает с загруженным файлом |
 
 Артефакты проверки (временная папка, не часть сайта):
 
